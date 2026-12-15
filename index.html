@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri & Spesifikasi Honda C70 Klasik</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --accent: #374151;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 24px;
+        }
+
+        .photo-card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .photo-caption {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .details {
+            padding: 0 24px 32px;
+        }
+
+        .details h2 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .spec-item {
+            background: #f9fafb;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .spec-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .spec-value {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Lightbox untuk memperbesar gambar */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Honda C70 Klasik Restorasi</h1>
+        <p>Tampilan Depan & Belakang • Kondisi Terawat</p>
+    </header>
+
+    <section class="gallery">
+        <!-- Foto 1: Tampak Depan Kiri -->
+        <div class="photo-card">
+            <img src="foto-depan.jpg" alt="Honda C70 Tampak Depan Kiri" onclick="openModal(this.src)">
+            <div class="photo-caption">Tampak Samping Depan (Keranjang Depan & Sayap Klasik)</div>
+        </div>
+
+        <!-- Foto 2: Tampak Belakang Kiri -->
+        <div class="photo-card">
+            <img src="foto-belakang.jpg" alt="Honda C70 Tampak Belakang Kiri" onclick="openModal(this.src)">
+            <div class="photo-caption">Tampak Samping Belakang (Jok Ganda & Rak Belakang)</div>
+        </div>
+    </section>
+
+    <section class="details">
+        <h2>Detail & Kelengkapan Unit</h2>
+        <div class="specs-grid">
+            <div class="spec-item">
+                <div class="spec-label">Model</div>
+                <div class="spec-value">Honda Super Cub C70</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Warna Bodi</div>
+                <div class="spec-value">Abu-abu Gelap (Dark Grey)</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Aksesoris Depan</div>
+                <div class="spec-value">Keranjang Besi & Lampu Bulat</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Jok & Belakang</div>
+                <div class="spec-value">Jok Pisah Hitam + Rak Barang</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Kaki-Kaki</div>
+                <div class="spec-value">Velg Jari-Jari Hitam & Tromol</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Status</div>
+                <div class="spec-value">Siap Pakai / Koleksi</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Dokumentasi Kendaraan Klasik
+    </footer>
+</div>
+
+<!-- Modal Preview -->
+<div class="modal" id="imageModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Preview">
+</div>
+
+<script>
+    function openModal(src) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('imageModal').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
