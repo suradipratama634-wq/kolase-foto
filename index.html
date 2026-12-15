@@ -1,227 +1,358 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeri & Spesifikasi Honda C70 Klasik</title>
+    <title>Studio Kolase Foto</title>
+    <!-- Memuat Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts Inter untuk tipografi bersih -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #f4f4f6;
-            --card-bg: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --accent: #374151;
-            --border: #e5e7eb;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
         }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-            overflow: hidden;
-        }
-
-        header {
-            background: var(--accent);
-            color: #ffffff;
-            padding: 32px 24px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 1.8rem;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        header p {
-            font-size: 0.95rem;
-            opacity: 0.85;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            padding: 24px;
-        }
-
-        .photo-card {
-            background: #f9fafb;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.2s ease;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            display: block;
-            cursor: pointer;
-        }
-
-        .photo-caption {
-            padding: 12px 16px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        .details {
-            padding: 0 24px 32px;
-        }
-
-        .details h2 {
-            font-size: 1.25rem;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--border);
-        }
-
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
-        }
-
-        .spec-item {
-            background: #f9fafb;
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-        }
-
-        .spec-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .spec-value {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-top: 4px;
-        }
-
-        /* Lightbox untuk memperbesar gambar */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal img {
-            max-width: 95%;
-            max-height: 90vh;
-            border-radius: 8px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 16px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
+        /* Pola titik halus di area luar kanvas */
+        .preview-backdrop {
+            background-color: #e2e8f0;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
         }
     </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-<div class="container">
-    <header>
-        <h1>Honda C70 Klasik Restorasi</h1>
-        <p>Tampilan Depan & Belakang • Kondisi Terawat</p>
-    </header>
+    <!-- Panel Kontrol Pengguna -->
+    <aside class="w-full lg:w-[390px] bg-white border-b lg:border-b-0 lg:border-r border-slate-200 p-5 sm:p-6 flex flex-col justify-between shadow-sm z-10">
+        <div>
+            <!-- Judul Aplikasi -->
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900">Studio Kolase Foto</h1>
+                    <p class="text-xs text-slate-500 mt-0.5">Unggah 2 foto, atur tata letak, lalu simpan HD</p>
+                </div>
+                <button id="resetBtn" type="button" class="text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+                    Reset
+                </button>
+            </div>
 
-    <section class="gallery">
-        <!-- Foto 1: Tampak Depan Kiri -->
-        <div class="photo-card">
-            <img src="foto-depan.jpg" alt="Honda C70 Tampak Depan Kiri" onclick="openModal(this.src)">
-            <div class="photo-caption">Tampak Samping Depan (Keranjang Depan & Sayap Klasik)</div>
+            <!-- Input Foto Atas dan Foto Bawah -->
+            <div class="space-y-3 mb-4">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                        <span>1. Foto Atas</span>
+                        <span id="nameTop" class="text-[11px] font-normal text-slate-400 truncate max-w-[160px]">Contoh bawaan</span>
+                    </div>
+                    <input type="file" id="uploadTop" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                </div>
+
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                        <span>2. Foto Bawah</span>
+                        <span id="nameBottom" class="text-[11px] font-normal text-slate-400 truncate max-w-[160px]">Contoh bawaan</span>
+                    </div>
+                    <input type="file" id="uploadBottom" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+                </div>
+            </div>
+
+            <!-- Tombol Tukar Posisi Foto -->
+            <button id="swapBtn" type="button" class="w-full mb-5 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition">
+                Tukar Posisi Foto Atas & Bawah
+            </button>
+
+            <!-- Pengaturan Slider & Warna -->
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <label for="sizeSlider" class="font-medium text-slate-700">Ukuran Foto</label>
+                        <span id="sizeLabel" class="font-semibold text-blue-600">65%</span>
+                    </div>
+                    <input type="range" id="sizeSlider" min="40" max="90" value="65" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <label for="gapSlider" class="font-medium text-slate-700">Jarak Antar Foto</label>
+                        <span id="gapLabel" class="font-semibold text-blue-600">80 px</span>
+                    </div>
+                    <input type="range" id="gapSlider" min="0" max="220" value="80" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <label for="offsetSlider" class="font-medium text-slate-700">Geser Zig-Zag (Kiri/Kanan)</label>
+                        <span id="offsetLabel" class="font-semibold text-blue-600">20 px</span>
+                    </div>
+                    <input type="range" id="offsetSlider" min="-70" max="70" value="20" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <label for="radiusSlider" class="font-medium text-slate-700">Sudut Melengkung</label>
+                        <span id="radiusLabel" class="font-semibold text-blue-600">12 px</span>
+                    </div>
+                    <input type="range" id="radiusSlider" min="0" max="60" value="12" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div>
+                    <label for="bgColor" class="block text-xs font-medium text-slate-700 mb-1.5">Warna Latar Belakang</label>
+                    <div class="flex items-center gap-2.5">
+                        <input type="color" id="bgColor" value="#f8fafc" class="h-9 w-12 rounded cursor-pointer border border-slate-300 p-0.5 bg-white">
+                        <button type="button" onclick="setBg('#f8fafc')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200">Putih Gading</button>
+                        <button type="button" onclick="setBg('#e2e8f0')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 border border-slate-300">Abu Muda</button>
+                        <button type="button" onclick="setBg('#1e293b')" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white">Gelap</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Foto 2: Tampak Belakang Kiri -->
-        <div class="photo-card">
-            <img src="foto-belakang.jpg" alt="Honda C70 Tampak Belakang Kiri" onclick="openModal(this.src)">
-            <div class="photo-caption">Tampak Samping Belakang (Jok Ganda & Rak Belakang)</div>
+        <!-- Tombol Unduh Hasil Kolase -->
+        <div class="mt-6 pt-4 border-t border-slate-200">
+            <button id="downloadBtn" type="button" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Simpan Kolase (HD)
+            </button>
+            <p id="downloadStatus" class="text-xs text-center text-emerald-600 font-medium mt-2 hidden">Kolase berhasil disimpan ke perangkat!</p>
         </div>
-    </section>
+    </aside>
 
-    <section class="details">
-        <h2>Detail & Kelengkapan Unit</h2>
-        <div class="specs-grid">
-            <div class="spec-item">
-                <div class="spec-label">Model</div>
-                <div class="spec-value">Honda Super Cub C70</div>
-            </div>
-            <div class="spec-item">
-                <div class="spec-label">Warna Bodi</div>
-                <div class="spec-value">Abu-abu Gelap (Dark Grey)</div>
-            </div>
-            <div class="spec-item">
-                <div class="spec-label">Aksesoris Depan</div>
-                <div class="spec-value">Keranjang Besi & Lampu Bulat</div>
-            </div>
-            <div class="spec-item">
-                <div class="spec-label">Jok & Belakang</div>
-                <div class="spec-value">Jok Pisah Hitam + Rak Barang</div>
-            </div>
-            <div class="spec-item">
-                <div class="spec-label">Kaki-Kaki</div>
-                <div class="spec-value">Velg Jari-Jari Hitam & Tromol</div>
-            </div>
-            <div class="spec-item">
-                <div class="spec-label">Status</div>
-                <div class="spec-value">Siap Pakai / Koleksi</div>
-            </div>
+    <!-- Area Pratinjau Kanvas -->
+    <main class="flex-1 preview-backdrop flex flex-col items-center justify-center p-4 sm:p-8">
+        <div class="shadow-2xl rounded-2xl overflow-hidden bg-white border border-slate-300" style="max-height: 85vh; aspect-ratio: 9/19.5;">
+            <!-- Resolusi tinggi 1080x2340 untuk hasil tajam -->
+            <canvas id="collageCanvas" width="1080" height="2340" class="w-full h-full object-contain block"></canvas>
         </div>
-    </section>
+        <p class="text-xs text-slate-600 mt-3 text-center">Pratinjau langsung • Kualitas HD (1080×2340)</p>
+    </main>
 
-    <footer>
-        &copy; 2026 Dokumentasi Kendaraan Klasik
-    </footer>
-</div>
+    <script>
+        // Mengambil referensi elemen antarmuka
+        const canvas = document.getElementById('collageCanvas');
+        const ctx = canvas.getContext('2d');
 
-<!-- Modal Preview -->
-<div class="modal" id="imageModal" onclick="this.style.display='none'">
-    <img id="modalImg" src="" alt="Preview">
-</div>
+        const uploadTop = document.getElementById('uploadTop');
+        const uploadBottom = document.getElementById('uploadBottom');
+        const nameTop = document.getElementById('nameTop');
+        const nameBottom = document.getElementById('nameBottom');
 
-<script>
-    function openModal(src) {
-        document.getElementById('modalImg').src = src;
-        document.getElementById('imageModal').style.display = 'flex';
-    }
-</script>
+        const sizeSlider = document.getElementById('sizeSlider');
+        const gapSlider = document.getElementById('gapSlider');
+        const offsetSlider = document.getElementById('offsetSlider');
+        const radiusSlider = document.getElementById('radiusSlider');
+        const bgColor = document.getElementById('bgColor');
 
+        const sizeLabel = document.getElementById('sizeLabel');
+        const gapLabel = document.getElementById('gapLabel');
+        const offsetLabel = document.getElementById('offsetLabel');
+        const radiusLabel = document.getElementById('radiusLabel');
+
+        const swapBtn = document.getElementById('swapBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const downloadStatus = document.getElementById('downloadStatus');
+
+        let imgTop = null;
+        let imgBottom = null;
+
+        // Membuat gambar contoh awal agar kanvas langsung terlihat
+        function createSampleCard(label, sublabel, bgHex) {
+            const temp = document.createElement('canvas');
+            temp.width = 800;
+            temp.height = 560;
+            const tCtx = temp.getContext('2d');
+
+            tCtx.fillStyle = bgHex;
+            tCtx.fillRect(0, 0, temp.width, temp.height);
+
+            tCtx.strokeStyle = '#94a3b8';
+            tCtx.lineWidth = 4;
+            tCtx.setLineDash([14, 10]);
+            tCtx.strokeRect(24, 24, temp.width - 48, temp.height - 48);
+
+            tCtx.fillStyle = '#334155';
+            tCtx.font = 'bold 34px Inter, sans-serif';
+            tCtx.textAlign = 'center';
+            tCtx.textBaseline = 'middle';
+            tCtx.fillText(label, temp.width / 2, temp.height / 2 - 22);
+
+            tCtx.fillStyle = '#64748b';
+            tCtx.font = '22px Inter, sans-serif';
+            tCtx.fillText(sublabel, temp.width / 2, temp.height / 2 + 24);
+
+            const image = new Image();
+            image.src = temp.toDataURL();
+            return image;
+        }
+
+        // Inisialisasi gambar contoh
+        function initSampleImages() {
+            imgTop = createSampleCard('FOTO ATAS', 'Ketuk tombol pilih foto di sebelah', '#e2e8f0');
+            imgBottom = createSampleCard('FOTO BAWAH', 'Ketuk tombol pilih foto di sebelah', '#cbd5e1');
+            imgTop.onload = renderCollage;
+            imgBottom.onload = renderCollage;
+        }
+
+        // Membaca file gambar yang diunggah pengguna menggunakan FileReader
+        function handleFileChange(event, isTop) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const loadedImg = new Image();
+                loadedImg.onload = function() {
+                    if (isTop) {
+                        imgTop = loadedImg;
+                        nameTop.textContent = file.name;
+                    } else {
+                        imgBottom = loadedImg;
+                        nameBottom.textContent = file.name;
+                    }
+                    renderCollage();
+                };
+                loadedImg.onerror = function() {
+                    console.error('Gagal memuat file gambar.');
+                };
+                loadedImg.src = e.target.result;
+            };
+            reader.onerror = function() {
+                console.error('Gagal membaca file dari perangkat.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        uploadTop.addEventListener('change', (e) => handleFileChange(e, true));
+        uploadBottom.addEventListener('change', (e) => handleFileChange(e, false));
+
+        // Tukar posisi foto atas dan bawah
+        swapBtn.addEventListener('click', () => {
+            const tempImg = imgTop;
+            imgTop = imgBottom;
+            imgBottom = tempImg;
+
+            const tempName = nameTop.textContent;
+            nameTop.textContent = nameBottom.textContent;
+            nameBottom.textContent = tempName;
+
+            renderCollage();
+        });
+
+        // Mengatur warna latar belakang melalui tombol cepat
+        function setBg(hexColor) {
+            bgColor.value = hexColor;
+            renderCollage();
+        }
+
+        // Menggambar foto dengan sudut melengkung
+        function drawRoundedPhoto(image, x, y, width, height, radius) {
+            ctx.save();
+            ctx.beginPath();
+            const r = Math.min(radius, width / 2, height / 2);
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + width - r, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+            ctx.lineTo(x + width, y + height - r);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+            ctx.lineTo(x + r, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            ctx.clip();
+
+            ctx.drawImage(image, x, y, width, height);
+            ctx.restore();
+        }
+
+        // Fungsi utama menggambar kolase ke kanvas
+        function renderCollage() {
+            try {
+                const canvasW = canvas.width;
+                const canvasH = canvas.height;
+
+                // Isi warna latar belakang
+                ctx.fillStyle = bgColor.value;
+                ctx.fillRect(0, 0, canvasW, canvasH);
+
+                // Ambil nilai pengaturan slider
+                const scaleFactor = parseInt(sizeSlider.value, 10) / 100;
+                const gapPx = parseInt(gapSlider.value, 10) * 2.5;
+                const offsetPx = parseInt(offsetSlider.value, 10) * 2.5;
+                const radiusPx = parseInt(radiusSlider.value, 10) * 2;
+
+                // Perbarui label angka
+                sizeLabel.textContent = `${sizeSlider.value}%`;
+                gapLabel.textContent = `${gapSlider.value} px`;
+                offsetLabel.textContent = `${offsetSlider.value} px`;
+                radiusLabel.textContent = `${radiusSlider.value} px`;
+
+                const photoW = canvasW * scaleFactor;
+                const topH = imgTop ? photoW * (imgTop.height / imgTop.width) : 0;
+                const bottomH = imgBottom ? photoW * (imgBottom.height / imgBottom.width) : 0;
+
+                // Pusatkan susunan secara vertikal
+                const totalHeight = topH + gapPx + bottomH;
+                const startY = (canvasH - totalHeight) / 2;
+
+                if (imgTop) {
+                    const topX = ((canvasW - photoW) / 2) - offsetPx;
+                    drawRoundedPhoto(imgTop, topX, startY, photoW, topH, radiusPx);
+                }
+
+                if (imgBottom) {
+                    const bottomX = ((canvasW - photoW) / 2) + offsetPx;
+                    const bottomY = startY + topH + gapPx;
+                    drawRoundedPhoto(imgBottom, bottomX, bottomY, photoW, bottomH, radiusPx);
+                }
+            } catch (err) {
+                console.error('Terjadi kesalahan saat menggambar kolase:', err);
+            }
+        }
+
+        // Pasang event listener untuk perubahan kontrol
+        [sizeSlider, gapSlider, offsetSlider, radiusSlider, bgColor].forEach((inputEl) => {
+            inputEl.addEventListener('input', renderCollage);
+        });
+
+        // Tombol reset pengaturan
+        resetBtn.addEventListener('click', () => {
+            sizeSlider.value = 65;
+            gapSlider.value = 80;
+            offsetSlider.value = 20;
+            radiusSlider.value = 12;
+            bgColor.value = '#f8fafc';
+            renderCollage();
+        });
+
+        // Unduh hasil kanvas menjadi file PNG HD
+        downloadBtn.addEventListener('click', () => {
+            try {
+                const link = document.createElement('a');
+                link.download = 'kolase-foto-hd.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                downloadStatus.classList.remove('hidden');
+                setTimeout(() => {
+                    downloadStatus.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Gagal mengunduh kolase:', err);
+            }
+        });
+
+        // Muat contoh awal saat halaman dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            initSampleImages();
+            renderCollage();
+        });
+    </script>
 </body>
 </html>
